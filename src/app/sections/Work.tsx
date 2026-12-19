@@ -35,24 +35,8 @@ const PROJECTS: Project[] = [
     tag: "LIVE GAME, SKY'S THE LIMIT CATEGORY 3",
     desc: "A 60-second, three-lane read-and-counter arcade game for event booths. Every player faces the same seeded challenge, feints arrive in the final 10 seconds, and the champion is a validated replay.",
     tags: ["TypeScript", "React", "Three.js"],
-    placeholderText: "TELLBREAK: SEAT DUEL",
-    link: "https://tellbreak-amber.vercel.app",
-  },
-  {
-    title: "X CONTENT OS",
-    tag: "PYTHON, EDITORIAL INTELLIGENCE",
-    desc: "Local-first content operating system for one X account: source ingestion, deduplication, opportunity scoring, quality gates, repetition detection, and Telegram review. Read-only intelligence, no automated publishing. Phase 6 complete, not yet fully production-ready.",
-    tags: ["Python", "SQLite", "Telegram"],
-    placeholderText: "X CONTENT OS",
-    link: "https://github.com/joshwilsonwill-boop/x-content-os",
-  },
-  {
-    title: "TINY CHESS",
-    tag: "4 KB PYTHON ENGINE",
-    desc: "A chess engine in 4,096 bytes of Python: 0x88 board, alpha-beta search with quiescence, MVV-LVA ordering, iterative deepening to a fixed node budget. Deterministic, standard library only.",
-    tags: ["Python", "Alpha-Beta", "Deterministic"],
-    placeholderText: "TINY CHESS",
-    link: "https://github.com/joshwilsonwill-boop/tiny-chess",
+    image: "https://raw.githubusercontent.com/joshwilsonwill-boop/tellbreak/main/docs/screenshots/03-gameplay-telegraph.png",
+    link: "/work/tellbreak",
   },
 ];
 

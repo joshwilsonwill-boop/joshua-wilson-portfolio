@@ -10,20 +10,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SERVICES = [
   {
-    name: "Creative Technology",
-    tags: ["WebGL", "Shaders", "Spatial Experiences", "3D Web"],
+    name: "AI Video Systems",
+    tags: ["Remotion", "FFmpeg", "Transcription", "Caption Intelligence"],
   },
   {
     name: "Full-Stack Engineering",
-    tags: ["Next.js", "Infrastructure", "AI APIs", "Edge Computing"],
+    tags: ["Next.js", "TypeScript", "React", "Supabase", "PostgreSQL", "REST APIs"],
   },
   {
-    name: "AI-Native Product Design",
-    tags: ["Video Editing", "Captions", "Automation", "Remotion"],
+    name: "AI Agents and Evaluation",
+    tags: ["MCP", "Tool Use", "LLM Evaluation", "Claude Code", "GPT/Codex", "Vertex AI"],
   },
   {
-    name: "Systems Architecture",
-    tags: ["Docker", "CI/CD", "Supabase", "PostgreSQL"],
+    name: "Data, Cloud and Security",
+    tags: ["Python", "SQL", "PySpark", "Snowflake", "Databricks", "AWS", "Docker", "Wireshark", "Linux"],
+  },
+  {
+    name: "Creative Technology",
+    tags: ["Three.js", "GSAP", "Framer Motion", "WebGL", "Tailwind CSS"],
   },
 ];
 

@@ -1,5 +1,6 @@
 export const dynamic = "force-static";
 import { MetadataRoute } from "next";
+import { FIELD_NOTES, THOUGHTS } from "./lib/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://joshbuilds.me";
@@ -8,8 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/work",
     "/work/prometheus",
+    "/work/tellbreak",
     "/thoughts",
+    ...THOUGHTS.map((article) => `/thoughts/${article.slug}`),
     "/field-notes",
+    ...FIELD_NOTES.map((article) => `/field-notes/${article.slug}`),
     "/lab",
   ];
 

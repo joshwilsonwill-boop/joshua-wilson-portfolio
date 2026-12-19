@@ -14,38 +14,91 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
   const isPopState = useRef(false);
+  const prevPathname = useRef(pathname);
+  const pathnameRef = useRef(pathname);
 
+  // Root cause of lost scroll: positions were never saved, and Lenis plus
+  // GSAP entrance animations clamp the browser's native restoration while
+  // the returning page is still laying out. Save per route, restore on pop.
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
     const onPopState = () => {
       isPopState.current = true;
     };
+    const save = () => {
+      try {
+        sessionStorage.setItem(
+          `scroll:${pathnameRef.current}`,
+          String(window.scrollY)
+        );
+      } catch {}
+    };
     window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    window.addEventListener("scroll", save, { passive: true });
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("scroll", save);
+      window.removeEventListener("pagehide", save);
+    };
   }, []);
 
   useEffect(() => {
-    const refreshFrame = window.requestAnimationFrame(() => {
-      const hash = window.location.hash.slice(1);
-      const target = hash ? document.getElementById(decodeURIComponent(hash)) : null;
+    pathnameRef.current = pathname;
+    const previous = prevPathname.current;
+    prevPathname.current = pathname;
+    if (previous === pathname) return;
 
-      if (lenisRef.current) {
-        if (target) {
+    const hash = window.location.hash.slice(1);
+    const target = hash
+      ? document.getElementById(decodeURIComponent(hash))
+      : null;
+    let saved: number | null = null;
+    if (isPopState.current && !target) {
+      try {
+        const raw = sessionStorage.getItem(`scroll:${pathname}`);
+        saved = raw === null ? null : Number(raw);
+      } catch {}
+    }
+    const wasPop = isPopState.current;
+    isPopState.current = false;
+
+    let frame = 0;
+    let raf = 0;
+    const apply = () => {
+      if (target) {
+        if (lenisRef.current) {
           lenisRef.current.scrollTo(target, {
             offset: -96,
             duration: 0.8,
             force: true,
           });
-        } else if (!isPopState.current) {
-          // Reset scroll to top ONLY on normal page navigation (PUSH), not back button (POP)
-          lenisRef.current.scrollTo(0, { immediate: true });
+        } else {
+          target.scrollIntoView();
         }
+        return;
       }
-      
-      isPopState.current = false;
-      ScrollTrigger.refresh();
-    });
-
-    return () => window.cancelAnimationFrame(refreshFrame);
+      const y = wasPop && saved !== null && Number.isFinite(saved) ? saved : 0;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(y, { immediate: true, force: true });
+      } else {
+        window.scrollTo(0, y);
+      }
+      // Layout (images, GSAP) can grow after first paint and clamp the
+      // restore, so re-apply for a few frames on back/forward only.
+      if (wasPop && y > 0 && frame < 12) {
+        frame += 1;
+        raf = window.requestAnimationFrame(apply);
+      }
+    };
+    raf = window.requestAnimationFrame(apply);
+    const refresh = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.cancelAnimationFrame(refresh);
+    };
   }, [pathname]);
 
   useGSAP(() => {

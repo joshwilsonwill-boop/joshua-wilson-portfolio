@@ -28,27 +28,9 @@ const PROJECTS = [
     tag: "LIVE GAME, SKY'S THE LIMIT CATEGORY 3",
     desc: "A 60-second, three-lane read-and-counter arcade game for event booths. Every player faces the same seeded challenge, feints arrive in the final 10 seconds, and the champion is a validated replay.",
     tags: ["TypeScript", "React", "Three.js"],
-    placeholderText: "TELLBREAK: SEAT DUEL",
+    image: "https://raw.githubusercontent.com/joshwilsonwill-boop/tellbreak/main/docs/screenshots/03-gameplay-telegraph.png",
     id: "tellbreak",
-    link: "https://tellbreak-amber.vercel.app",
-  },
-  {
-    title: "X CONTENT OS",
-    tag: "PYTHON, EDITORIAL INTELLIGENCE",
-    desc: "Local-first content operating system for one X account: source ingestion, deduplication, opportunity scoring, quality gates, repetition detection, and Telegram review. Read-only intelligence, no automated publishing. Phase 6 complete, not yet fully production-ready.",
-    tags: ["Python", "SQLite", "Telegram"],
-    placeholderText: "X CONTENT OS",
-    id: "x-content-os",
-    link: "https://github.com/joshwilsonwill-boop/x-content-os",
-  },
-  {
-    title: "TINY CHESS",
-    tag: "4 KB PYTHON ENGINE",
-    desc: "A chess engine in 4,096 bytes of Python: 0x88 board, alpha-beta search with quiescence, MVV-LVA ordering, iterative deepening to a fixed node budget. Deterministic, standard library only.",
-    tags: ["Python", "Alpha-Beta", "Deterministic"],
-    placeholderText: "TINY CHESS",
-    id: "tiny-chess",
-    link: "https://github.com/joshwilsonwill-boop/tiny-chess",
+    link: "/work/tellbreak",
   },
 ];
 
@@ -83,23 +65,6 @@ export default function WorkPage() {
         },
       }
     );
-
-    // Subtle parallax on images
-    cards.forEach((card) => {
-      const img = card.querySelector("img");
-      if (img) {
-        gsap.to(img, {
-          yPercent: 15,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-    });
   }, { scope: containerRef });
 
   return (
@@ -127,7 +92,7 @@ export default function WorkPage() {
       </section>
 
       <section className="w-full max-w-[1600px] mx-auto px-[clamp(1.5rem,5vw,4rem)] pb-[clamp(6rem,15vh,12rem)]">
-        <div className="work-grid grid grid-cols-1 md:grid-cols-2 gap-[clamp(2rem,4vw,3rem)] masonry-style-grid">
+        <div className="work-grid grid grid-cols-1 md:grid-cols-2 gap-[clamp(2rem,4vw,3rem)]">
           {PROJECTS.map((project, idx) => (
             <Link
               key={idx}
@@ -135,10 +100,10 @@ export default function WorkPage() {
               target={project.link.startsWith("http") ? "_blank" : undefined}
               rel={project.link.startsWith("http") ? "noopener noreferrer" : undefined}
               id={project.id}
-              className={`work-grid-card group relative w-full rounded-[1rem] overflow-hidden bg-[var(--bg-surface)] aspect-[4/3] md:aspect-auto ${idx % 2 !== 0 ? 'md:mt-24 md:aspect-[3/4]' : 'md:aspect-[4/3]'}`}
+              className="work-grid-card group relative w-full rounded-[1rem] overflow-hidden bg-[var(--bg-surface)] aspect-[4/3] border border-[rgba(255,255,255,0.06)]"
             >
               {/* Image Container with Parallax wrapper */}
-              <div className="absolute inset-[-10%] w-[120%] h-[120%]">
+              <div className="absolute inset-0">
                 {"image" in project && project.image ? (
                 <Image
                   src={project.image} 
@@ -151,14 +116,14 @@ export default function WorkPage() {
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#111]">
                     <span className="text-[var(--text-tertiary)] font-mono text-sm tracking-widest text-center px-6 opacity-60">
-                      {project.placeholderText}
+                      {project.title}
                     </span>
                   </div>
                 )}
               </div>
 
               {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[rgba(10,10,15,0.4)] to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.92)] via-[rgba(0,0,0,0.45)] to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-500" />
 
               {/* Content */}
               <div className="absolute inset-0 p-[clamp(1.5rem,3vw,3rem)] flex flex-col justify-end">
@@ -166,11 +131,11 @@ export default function WorkPage() {
                   {project.tag}
                 </span>
                 
-                <h3 className="font-display font-bold text-[clamp(2rem,4vw,3rem)] tracking-tight text-white leading-[1.1] mb-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] drop-shadow-2xl">
+                <h3 className="font-display font-bold text-[clamp(1.75rem,3.5vw,2.75rem)] tracking-tight text-white leading-[1.1] mb-3 transform translate-y-0 group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] drop-shadow-2xl">
                   {project.title}
                 </h3>
-                
-                <div className="flex flex-wrap gap-2 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-75">
+                <p className="text-[0.9375rem] text-[rgba(255,255,255,0.82)] leading-[1.55] mb-5 line-clamp-2 max-w-[52ch]">{project.desc}</p>
+                <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span key={tag} className="px-3 py-1.5 rounded-full bg-[rgba(255,255,255,0.1)] backdrop-blur-md border border-[rgba(255,255,255,0.1)] text-[0.75rem] font-mono text-white shadow-xl">
                       {tag}

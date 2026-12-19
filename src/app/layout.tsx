@@ -101,7 +101,8 @@ const personSchema = {
     "https://www.quora.com/profile/Joshua-Wilson-1094/",
     "https://www.youtube.com/@joshua_willson",
     "https://www.youtube.com/@WilllnLeonida",
-    "https://www.tiktok.com/@wiljinx"
+    "https://www.tiktok.com/@wiljinx",
+    "https://medium.com/@joshwilsonwill"
   ],
   "url": "https://joshbuilds.me/",
   "worksFor": {

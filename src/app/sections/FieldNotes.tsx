@@ -9,43 +9,11 @@ import ScrollRevealText from "../components/ScrollRevealText";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { FIELD_NOTES } from "../lib/articles";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NOTES = [
-  {
-    date: "Dec 2026",
-    title: "Tellbreak: replays you can trust, within honest limits",
-    excerpt: "Devpost writeup for Tellbreak: Seat Duel, the 60-second seeded booth game.",
-    readTime: "Devpost",
-    url: "https://devpost.com/software/tellbreak-seat-duel",
-    image: "/images/note-grid.jpg",
-  },
-  {
-    date: "Dec 11, 2026",
-    title: "The S3 simulation taught me three controls beginners mix up: versioning, bucket policies, and presigned URLs",
-    excerpt: "Versioning, bucket policies, and presigned URLs are three different controls. The simulation made that concrete.",
-    readTime: "AWS Builder Center",
-    url: "https://builder.aws.com/content/3NJzCD3M2XjkGMZ4t1toMmWMcN0/the-s3-simulation-taught-me-three-controls-beginners-mix-up-versioning-bucket-policies-and-presigned-urls",
-    image: "/images/note-modal.jpg",
-  },
-  {
-    date: "Dec 11, 2026",
-    title: "What SimuLearn taught me about building with Bedrock agents",
-    excerpt: "What the SimuLearn exercises taught me about building with Bedrock agents.",
-    readTime: "AWS Builder Center",
-    url: "https://builder.aws.com/content/3NKOLGgblFahWafUS2SlyxDv4jS/what-simulearn-taught-me-about-building-with-bedrock-agents",
-    image: "/images/note-t4.jpg",
-  },
-  {
-    date: "Dec 10, 2026",
-    title: "Defense in Depth Against Prompt Injection",
-    excerpt: "Notes on defense in depth against prompt injection.",
-    readTime: "AWS Builder Center",
-    url: "https://builder.aws.com/content/3NGljOtGxtbxIkHjVYcSOUgh63J/defense-in-depth-against-prompt-injection",
-    image: "/images/lab-chrome.jpg",
-  },
-];
+const NOTES = FIELD_NOTES;
 
 export default function FieldNotes() {
   const containerRef = useRef<HTMLElement>(null);
@@ -95,14 +63,12 @@ export default function FieldNotes() {
         {NOTES.map((note, idx) => (
           <Link
             key={idx}
-            href={note.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`/field-notes/${note.slug}`}
             className="field-note-item group py-8 lg:py-12 border-b border-[rgba(255,255,255,0.04)] flex flex-col hover:bg-[rgba(255,255,255,0.01)] transition-colors px-4 -mx-4 rounded-xl gap-6 md:flex-row md:items-start"
           >
             <div className="w-full md:w-32 shrink-0 flex flex-col gap-1">
                <p className="font-mono text-[0.875rem] text-[var(--text-tertiary)] opacity-60 group-hover:text-[var(--text-secondary)] transition-colors">{note.date}</p>
-               <span className="font-mono text-[0.75rem] text-[var(--text-tertiary)] opacity-60 mt-1">{note.readTime}</span>
+               <span className="font-mono text-[0.75rem] text-[var(--text-tertiary)] opacity-60 mt-1">{note.source}</span>
             </div>
             
             <div className="flex flex-col gap-3 flex-1">

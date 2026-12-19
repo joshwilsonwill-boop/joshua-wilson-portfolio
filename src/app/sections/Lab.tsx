@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import ScrollRevealText from "../components/ScrollRevealText";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +17,7 @@ const LAB_EXPERIMENTS = [
     desc: "Application proof homepage for a marketplace of video editing templates and pay-per-use AI tools.",
     link: "https://github.com/joshwilsonwill-boop/promptedit-homepage-redesign",
     metric: "HTML, CSS, JavaScript",
+    image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200",
   },
 ];
 
@@ -73,11 +75,12 @@ export default function Lab() {
             className="lab-card group flex flex-col bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] hover:border-[rgba(255,255,255,0.12)] hover:-translate-y-1 transition-all duration-300 rounded-[1rem] overflow-hidden"
           >
             <div className="w-full aspect-video relative overflow-hidden bg-[var(--bg-surface)] border-b border-[rgba(255,255,255,0.04)]">
-              <div className="w-full h-full flex items-center justify-center bg-[#111]">
-                <span className="text-[var(--text-tertiary)] font-mono text-sm tracking-widest text-center px-6 opacity-60">
-                  {lab.title}
-                </span>
-              </div>
+              <Image
+                src={lab.image}
+                alt={lab.title}
+                fill
+                className="object-cover grayscale opacity-80 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105"
+              />
             </div>
             <div className="flex flex-col pt-8 pb-10 pl-[clamp(1.5rem,4vw,3.5rem)] pr-[clamp(1.5rem,2vw,2rem)] flex-1">
               
