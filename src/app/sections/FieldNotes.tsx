@@ -14,28 +14,36 @@ gsap.registerPlugin(ScrollTrigger);
 
 const NOTES = [
   {
-    date: "Aug 2026",
-    title: "Why Modal's keep_warm isn't enough for real-time rendering",
-    excerpt: "I thought keeping one GPU warm would solve cold starts. It doesn't. Memory snapshots, queue depth, and the 2-minute wall are a different problem.",
-    readTime: "8-min read",
-    slug: "modals-keep-warm",
+    date: "Dec 2026",
+    title: "Tellbreak: replays you can trust, within honest limits",
+    excerpt: "Devpost writeup for Tellbreak: Seat Duel, the 60-second seeded booth game.",
+    readTime: "Devpost",
+    url: "https://devpost.com/software/tellbreak-seat-duel",
+    image: "/images/note-grid.jpg",
+  },
+  {
+    date: "Dec 11, 2026",
+    title: "The S3 simulation taught me three controls beginners mix up: versioning, bucket policies, and presigned URLs",
+    excerpt: "Versioning, bucket policies, and presigned URLs are three different controls. The simulation made that concrete.",
+    readTime: "AWS Builder Center",
+    url: "https://builder.aws.com/content/3NJzCD3M2XjkGMZ4t1toMmWMcN0/the-s3-simulation-taught-me-three-controls-beginners-mix-up-versioning-bucket-policies-and-presigned-urls",
     image: "/images/note-modal.jpg",
   },
   {
-    date: "Jul 2026",
-    title: "I tried to build 6DOF matting on a T4 and learned why H100s exist",
-    excerpt: "12 hours of training. 4GB VRAM. The model crashed on frame 3. Here's the cost analysis and the pivot.",
-    readTime: "6-min read",
-    slug: "6dof-matting-t4",
+    date: "Dec 11, 2026",
+    title: "What SimuLearn taught me about building with Bedrock agents",
+    excerpt: "What the SimuLearn exercises taught me about building with Bedrock agents.",
+    readTime: "AWS Builder Center",
+    url: "https://builder.aws.com/content/3NKOLGgblFahWafUS2SlyxDv4jS/what-simulearn-taught-me-about-building-with-bedrock-agents",
     image: "/images/note-t4.jpg",
   },
   {
-    date: "Jun 2026",
-    title: "The grid UI is a teaching tool, not a product",
-    excerpt: "Structured diversity + human feedback works for exploration. For production, you need outlier detection and automated correction heads. We learned this the hard way.",
-    readTime: "5-min read",
-    slug: "grid-ui-teaching-tool",
-    image: "/images/note-grid.jpg",
+    date: "Dec 10, 2026",
+    title: "Defense in Depth Against Prompt Injection",
+    excerpt: "Notes on defense in depth against prompt injection.",
+    readTime: "AWS Builder Center",
+    url: "https://builder.aws.com/content/3NGljOtGxtbxIkHjVYcSOUgh63J/defense-in-depth-against-prompt-injection",
+    image: "/images/lab-chrome.jpg",
   },
 ];
 
@@ -87,7 +95,9 @@ export default function FieldNotes() {
         {NOTES.map((note, idx) => (
           <Link
             key={idx}
-            href={`/field-notes/${note.slug}`}
+            href={note.url}
+            target="_blank"
+            rel="noopener noreferrer"
             className="field-note-item group py-8 lg:py-12 border-b border-[rgba(255,255,255,0.04)] flex flex-col hover:bg-[rgba(255,255,255,0.01)] transition-colors px-4 -mx-4 rounded-xl gap-6 md:flex-row md:items-start"
           >
             <div className="w-full md:w-32 shrink-0 flex flex-col gap-1">

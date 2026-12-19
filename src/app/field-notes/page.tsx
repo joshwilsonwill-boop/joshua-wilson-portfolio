@@ -15,7 +15,7 @@ export default function FieldNotesArchivePage() {
             Field Notes Archive
           </h1>
           <p className="text-[1.125rem] text-[var(--text-secondary)] mt-4 max-w-[60ch]">
-            A complete log of investigations, failures, and ongoing research into generative systems and infrastructure.
+            Writeups and published notes, linked to the originals.
           </p>
         </div>
         

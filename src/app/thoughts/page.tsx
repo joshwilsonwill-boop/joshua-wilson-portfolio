@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface Post {
   id: string;
-  platform: "X (Twitter)" | "Instagram" | "Telegram";
+  platform: "AWS Builder Center";
   date: string;
   content: string;
   url: string;
@@ -27,48 +27,49 @@ interface Post {
 const POSTS: Post[] = [
   {
     id: "1",
-    platform: "X (Twitter)",
-    date: "July 12, 2026",
-    content: "Building high-performance animations in React requires understanding the lifecycle. If you're not cleaning up your GSAP contexts on unmount, you're leaking memory. It's that simple.",
-    url: "https://x.com/joshwilson_will",
-    username: "@joshwilson_will",
+    platform: "AWS Builder Center",
+    date: "Dec 17, 2026",
+    content: "The shared responsibility model, explained with real breaches. Where the cloud provider's responsibility ends, where yours begins, and what real breaches teach about the line.",
+    url: "https://builder.aws.com/content/3NcOe4H1ZVXCSib7UnqyMKzH6Zv/the-shared-responsibility-model-explained-with-real-breaches",
+    username: "@lexluthor",
   },
   {
     id: "2",
-    platform: "Instagram",
-    date: "June 28, 2026",
-    content: "Exploring spatial depth with Three.js. Liquid chrome studies.",
-    url: "https://instagram.com/i_m_joshwilson",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
-    username: "@i_m_joshwilson",
+    platform: "AWS Builder Center",
+    date: "Dec 16, 2026",
+    content: "RAG done right: chunking, embeddings, and evaluating retrieval before you blame the model. Chunking, embeddings, and evaluating retrieval before blaming the model for a bad answer.",
+    url: "https://builder.aws.com/content/3NYKwopREoeZhdpK1KJOiIekibg/rag-done-right-chunking-embeddings-and-evaluating-retrieval-before-you-blame-the-model",
+    username: "@lexluthor",
   },
   {
     id: "3",
-    platform: "Telegram",
-    date: "June 15, 2026",
-    content: "Just dropped the new system architecture diagram in the chat. We're moving from a monolithic structure to a distributed set of edge functions.",
-    url: "https://t.me/josh_will",
-    username: "Joshua",
+    platform: "AWS Builder Center",
+    date: "Dec 15, 2026",
+    content: "How Bedrock Agents actually work under the hood. A plain look at how Bedrock Agents work under the hood.",
+    url: "https://builder.aws.com/content/3NWL55PQZKFa3timrwbfO4U1pWY/how-bedrock-agents-actually-work-under-the-hood",
+    username: "@lexluthor",
   },
   {
     id: "4",
-    platform: "X (Twitter)",
-    date: "May 20, 2026",
-    content: "Design is not just what it looks like and feels like. Design is how it works. - Steve Jobs. Still the most accurate definition.",
-    url: "https://x.com/gadflyrebel",
-    username: "@gadflyrebel",
+    platform: "AWS Builder Center",
+    date: "Dec 14, 2026",
+    content: "EC2 hands-on: launching, securing, and killing a Windows Server instance without breaking anything. Launching, securing, and killing a Windows Server instance without breaking anything.",
+    url: "https://builder.aws.com/content/3NTVu2IPQb12DQ7MAbxkBGomvuI/ec2-hands-on-launching-securing-and-killing-a-windows-server-instance-without-breaking-anything",
+    username: "@lexluthor",
+  },
+  {
+    id: "5",
+    platform: "AWS Builder Center",
+    date: "Dec 14, 2026",
+    content: "Cloud 101's 7 core services in plain English. The seven core cloud services, explained in plain English.",
+    url: "https://builder.aws.com/content/3NSHFjCZhsK5IXohIbyvpfsIITm/cloud-101s-7-core-services-in-plain-english",
+    username: "@lexluthor",
   },
 ];
 
 const PLATFORM_ICONS = {
-  "X (Twitter)": (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-  ),
-  "Instagram": (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-  ),
-  "Telegram": (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+  "AWS Builder Center": (
+    <ExternalLink size={16} />
   ),
 };
 
@@ -129,7 +130,7 @@ export default function ThoughtsPage() {
         
         <div className="thoughts-hero-text max-w-[600px] mb-16">
           <ScrollRevealText className="text-[clamp(1rem,1.5vw,1.25rem)] text-[var(--text-secondary)] leading-[1.6]">
-            See how I shape ideas with clarity and craft.
+            Published articles on AWS Builder Center, linked to the originals.
           </ScrollRevealText>
         </div>
         
@@ -169,7 +170,7 @@ export default function ThoughtsPage() {
               </p>
               
               <div className="flex items-center text-[0.75rem] text-[var(--chrome-mid)] font-medium gap-1 group-hover:text-[var(--text-primary)] transition-colors">
-                Visit account
+                Read article
                 <ExternalLink size={12} className="opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
               </div>
             </a>

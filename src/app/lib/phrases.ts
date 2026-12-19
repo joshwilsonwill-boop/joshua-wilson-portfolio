@@ -2,9 +2,7 @@ export const typewriterPhrases = [
   // Systems & Infrastructure
   "I don't write code. I write inevitability.",
   "Your 'serverless' architecture has a server. You're just not allowed to see it.",
-  "I orchestrate GPUs like a conductor who hates the orchestra.",
   "My CI/CD pipeline doesn't break. It just decides you're not ready.",
-  "Temporal durable execution: because your 'retry logic' was embarrassing.",
   "I containerized your entire career in one Dockerfile.",
   "Warm pools aren't a feature. They're a threat to cold-start apologists.",
   "Your Kubernetes cluster is just a very expensive todo list.",
@@ -14,11 +12,9 @@ export const typewriterPhrases = [
   // AI & Machine Learning
   "I trained a model to predict your failure. It converged instantly.",
   "Reinforcement learning: because your heuristic was a participation trophy.",
-  "My RL feedback loop has a higher IQ than your entire engineering team.",
   "Quality diversity isn't exploration. It's the only honest search strategy.",
   "I froze the base model and added a correction head. Like your career, but useful.",
   "Your 'AI product' is a GPT wrapper with imposter syndrome.",
-  "6DOF video matting: because 2D was for people who gave up.",
   "My vector embeddings know what you want before you do.",
   "I don't hallucinate. I strategically imagine.",
   "Your prompt engineering is just begging a language model for attention.",

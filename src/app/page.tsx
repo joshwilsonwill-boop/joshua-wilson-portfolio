@@ -5,7 +5,6 @@ import About from "./sections/About";
 import Stack from "./sections/Stack";
 import Services from "./sections/Services";
 import Work from "./sections/Work";
-import Testimonials from "./sections/Testimonials";
 import Thoughts from "./sections/Thoughts";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
@@ -26,7 +25,6 @@ export default function Home() {
         <Services />
         <Lab />
         <Work />
-        <Testimonials />
         <Thoughts />
         <FieldNotes />
         <Contact />

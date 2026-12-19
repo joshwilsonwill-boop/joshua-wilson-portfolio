@@ -8,14 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/work",
     "/work/prometheus",
-    "/work/pulse",
-    "/work/forge",
-    "/work/aura",
     "/thoughts",
     "/field-notes",
-    "/field-notes/modals-keep-warm",
-    "/field-notes/6dof-matting-t4",
-    "/field-notes/grid-ui-teaching-tool",
     "/lab",
   ];
 

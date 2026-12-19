@@ -13,33 +13,38 @@ gsap.registerPlugin(ScrollTrigger);
 
 const POSTS = [
   {
-    date: "Oct 30, 2025",
-    title: "Building Prometheus: A Post-Mortem",
-    excerpt: "Six months of 6DOF video matting, RL feedback loops, and GPU orchestration. What broke, what worked, what's next.",
+    date: "Dec 17, 2026",
+    title: "The shared responsibility model, explained with real breaches",
+    excerpt: "Where the cloud provider's responsibility ends, where yours begins, and what real breaches teach about the line.",
+    url: "https://builder.aws.com/content/3NcOe4H1ZVXCSib7UnqyMKzH6Zv/the-shared-responsibility-model-explained-with-real-breaches",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200",
   },
   {
-    date: "Sep 15, 2025",
-    title: "The Cost of Precision",
-    excerpt: "Most people optimize for speed. I optimize for inevitability. Here's why that's expensive and worth it.",
+    date: "Dec 16, 2026",
+    title: "RAG done right: chunking, embeddings, and evaluating retrieval before you blame the model",
+    excerpt: "Chunking, embeddings, and evaluating retrieval before blaming the model for a bad answer.",
+    url: "https://builder.aws.com/content/3NYKwopREoeZhdpK1KJOiIekibg/rag-done-right-chunking-embeddings-and-evaluating-retrieval-before-you-blame-the-model",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
   },
   {
-    date: "Aug 1, 2025",
-    title: "Why I Don't Believe in Templates",
-    excerpt: "Every product should feel like it has a pulse. Templates kill that pulse.",
+    date: "Dec 15, 2026",
+    title: "How Bedrock Agents actually work under the hood",
+    excerpt: "A plain look at how Bedrock Agents work under the hood.",
+    url: "https://builder.aws.com/content/3NWL55PQZKFa3timrwbfO4U1pWY/how-bedrock-agents-actually-work-under-the-hood",
     image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200",
   },
   {
-    date: "Jun 16, 2025",
-    title: "The Role of Art Direction in Branding",
-    excerpt: "Why visual direction helps brands create emotion and a distinct point of view.",
+    date: "Dec 14, 2026",
+    title: "EC2 hands-on: launching, securing, and killing a Windows Server instance without breaking anything",
+    excerpt: "Launching, securing, and killing a Windows Server instance without breaking anything.",
+    url: "https://builder.aws.com/content/3NTVu2IPQb12DQ7MAbxkBGomvuI/ec2-hands-on-launching-securing-and-killing-a-windows-server-instance-without-breaking-anything",
     image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=1200",
   },
   {
-    date: "May 5, 2025",
-    title: "Building Trust Through Clear Design",
-    excerpt: "How thoughtful visual choices create a stronger sense of reliability for modern brands.",
+    date: "Dec 14, 2026",
+    title: "Cloud 101's 7 core services in plain English",
+    excerpt: "The seven core cloud services, explained in plain English.",
+    url: "https://builder.aws.com/content/3NSHFjCZhsK5IXohIbyvpfsIITm/cloud-101s-7-core-services-in-plain-english",
     image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200",
   },
 ];
@@ -76,7 +81,7 @@ export default function Thoughts() {
         <div className="max-w-[600px]">
           <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-tight text-[var(--text-primary)] font-display mb-4">Thoughts</h2>
           <ScrollRevealText className="text-[1rem] text-[var(--text-secondary)] leading-[1.6]">
-            See how I shape ideas with clarity and craft — explore my blog.
+            Published articles on AWS Builder Center, linked to the originals.
           </ScrollRevealText>
         </div>
         <div className="hidden md:block">
@@ -94,7 +99,9 @@ export default function Thoughts() {
         {POSTS.map((post) => (
           <Link
             key={post.title}
-            href="/thoughts"
+            href={post.url}
+            target="_blank"
+            rel="noopener noreferrer"
             className="post-item group py-8 lg:py-12 border-b border-[rgba(255,255,255,0.04)] grid grid-cols-1 md:grid-cols-12 gap-6 items-start hover:bg-[rgba(255,255,255,0.01)] transition-colors px-4 -mx-4 rounded-xl"
           >
             <div className="md:col-span-3 flex flex-col pt-1">
