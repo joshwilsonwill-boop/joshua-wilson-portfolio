@@ -15,7 +15,7 @@ export default function LabPage() {
             Lab Archive
           </h1>
           <p className="text-[1.125rem] text-[var(--text-secondary)] mt-4 max-w-[60ch]">
-            A complete collection of technical experiments, WebGL toys, and procedural systems.
+            Real experiments and application proof, linked to the code.
           </p>
         </div>
         

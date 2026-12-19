@@ -19,11 +19,11 @@ const SERVICES = [
   },
   {
     name: "AI-Native Product Design",
-    tags: ["Video Intelligence", "RL Systems", "Automation", "GPU Orchestration"],
+    tags: ["Video Editing", "Captions", "Automation", "Remotion"],
   },
   {
     name: "Systems Architecture",
-    tags: ["Temporal", "Modal", "RunPod", "Docker", "CI/CD"],
+    tags: ["Docker", "CI/CD", "Supabase", "PostgreSQL"],
   },
 ];
 

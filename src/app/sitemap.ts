@@ -2,20 +2,14 @@ export const dynamic = "force-static";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://joshuawilson.dev";
+  const baseUrl = "https://joshbuilds.me";
 
   const routes = [
     "",
     "/work",
     "/work/prometheus",
-    "/work/pulse",
-    "/work/forge",
-    "/work/aura",
     "/thoughts",
     "/field-notes",
-    "/field-notes/modals-keep-warm",
-    "/field-notes/6dof-matting-t4",
-    "/field-notes/grid-ui-teaching-tool",
     "/lab",
   ];
 

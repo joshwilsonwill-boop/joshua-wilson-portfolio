@@ -41,12 +41,14 @@ test.describe('Navigation & Section Link Tests', () => {
     }
   });
 
-  test('Lab cards are informational and the archive remains reachable', async ({ page }) => {
+  test('Lab cards link to real work and the archive remains reachable', async ({ page }) => {
     for (const route of ['/', '/lab']) {
       await page.goto(route);
       const lab = page.locator('#lab');
-      await expect(lab.locator('article.lab-card')).toHaveCount(4);
-      await expect(lab.locator('.lab-card a, a.lab-card')).toHaveCount(0);
+      const project = lab.getByRole('link', { name: /PromptEdit Homepage Redesign/ });
+      await expect(project).toHaveAttribute('href', 'https://github.com/joshwilsonwill-boop/promptedit-homepage-redesign');
+      await expect(project).toHaveAttribute('target', '_blank');
+      await expect(project).toHaveAttribute('rel', 'noopener noreferrer');
 
       if (route === '/') {
         await lab.getByRole('link', { name: 'View All Experiments' }).filter({ visible: true }).click();

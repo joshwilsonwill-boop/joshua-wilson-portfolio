@@ -16,39 +16,39 @@ gsap.registerPlugin(ScrollTrigger);
 const PROJECTS = [
   {
     title: "PROMETHEUS",
-    tag: "STEALTH",
-    desc: "An AI-native video editing platform with 6DOF video matting, RL feedback loops, and GPU-orchestrated rendering. Built for creators who refuse to compromise on quality.",
-    tags: ["Next.js", "WebGL", "Rust", "Python"],
+    tag: "CO-FOUNDER, IN DEVELOPMENT",
+    desc: "AI video editing platform. You record. We edit. We publish. Still building and validating the workflow from raw footage to a publishable cut.",
+    tags: ["Next.js", "FFmpeg", "Remotion"],
     image: "/images/prometheus-landing.png",
-    link: "/work/prometheus",
     id: "prometheus",
+    link: "/work/prometheus",
   },
   {
-    title: "PULSE",
-    tag: "INFRASTRUCTURE COMMAND CENTER",
-    desc: "Real-time 3D visualization of GPU clusters, render queues, and pipeline health. Built to prove systems architecture isn't just backend — it's observable, beautiful, and alive.",
-    tags: ["WebGL", "WebSockets", "React"],
-    image: "/images/pulse-dashboard.jpg",
-    link: "/work/pulse",
-    id: "pulse",
+    title: "TELLBREAK: SEAT DUEL",
+    tag: "LIVE GAME, SKY'S THE LIMIT CATEGORY 3",
+    desc: "A 60-second, three-lane read-and-counter arcade game for event booths. Every player faces the same seeded challenge, feints arrive in the final 10 seconds, and the champion is a validated replay.",
+    tags: ["TypeScript", "React", "Three.js"],
+    placeholderText: "TELLBREAK: SEAT DUEL",
+    id: "tellbreak",
+    link: "https://tellbreak-amber.vercel.app",
   },
   {
-    title: "FORGE",
-    tag: "AI LANDING PAGE BUILDER",
-    desc: "Describe your product, get a deployable landing page in 30 seconds. End-to-end AI-native product design — prompt to preview to export.",
-    tags: ["Next.js", "AI", "Tailwind"],
-    image: "/images/forge-dashboard.jpg",
-    link: "/work/forge",
-    id: "forge",
+    title: "X CONTENT OS",
+    tag: "PYTHON, EDITORIAL INTELLIGENCE",
+    desc: "Local-first content operating system for one X account: source ingestion, deduplication, opportunity scoring, quality gates, repetition detection, and Telegram review. Read-only intelligence, no automated publishing. Phase 6 complete, not yet fully production-ready.",
+    tags: ["Python", "SQLite", "Telegram"],
+    placeholderText: "X CONTENT OS",
+    id: "x-content-os",
+    link: "https://github.com/joshwilsonwill-boop/x-content-os",
   },
   {
-    title: "AURA",
-    tag: "3D SPATIAL UI KIT",
-    desc: "UI primitives for the spatial web. Liquid chrome, glass refraction, holographic text — copy, paste, ship. A design system built for founders who want interfaces that feel alive.",
-    tags: ["React", "Three.js", "Framer Motion"],
-    image: "/images/aura-ui-kit.jpg",
-    link: "/work/aura",
-    id: "aura",
+    title: "TINY CHESS",
+    tag: "4 KB PYTHON ENGINE",
+    desc: "A chess engine in 4,096 bytes of Python: 0x88 board, alpha-beta search with quiescence, MVV-LVA ordering, iterative deepening to a fixed node budget. Deterministic, standard library only.",
+    tags: ["Python", "Alpha-Beta", "Deterministic"],
+    placeholderText: "TINY CHESS",
+    id: "tiny-chess",
+    link: "https://github.com/joshwilsonwill-boop/tiny-chess",
   },
 ];
 
@@ -121,7 +121,7 @@ export default function WorkPage() {
         
         <div className="work-hero-text max-w-[600px]">
           <ScrollRevealText className="text-[clamp(1rem,1.5vw,1.25rem)] text-[var(--text-secondary)] leading-[1.6]">
-            A few things I&apos;ve built. Some public, some stealth, all deliberate.
+            Real projects, with links to the live work, the code, or the writeup.
           </ScrollRevealText>
         </div>
       </section>
@@ -132,11 +132,14 @@ export default function WorkPage() {
             <Link
               key={idx}
               href={project.link || "/work"}
+              target={project.link.startsWith("http") ? "_blank" : undefined}
+              rel={project.link.startsWith("http") ? "noopener noreferrer" : undefined}
               id={project.id}
               className={`work-grid-card group relative w-full rounded-[1rem] overflow-hidden bg-[var(--bg-surface)] aspect-[4/3] md:aspect-auto ${idx % 2 !== 0 ? 'md:mt-24 md:aspect-[3/4]' : 'md:aspect-[4/3]'}`}
             >
               {/* Image Container with Parallax wrapper */}
               <div className="absolute inset-[-10%] w-[120%] h-[120%]">
+                {"image" in project && project.image ? (
                 <Image
                   src={project.image} 
                   alt={project.title}
@@ -145,6 +148,13 @@ export default function WorkPage() {
                   className="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   loading="lazy"
                 />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-[#111]">
+                    <span className="text-[var(--text-tertiary)] font-mono text-sm tracking-widest text-center px-6 opacity-60">
+                      {project.placeholderText}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Gradient Overlay */}

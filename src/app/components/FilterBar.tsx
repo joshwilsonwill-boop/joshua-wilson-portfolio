@@ -1,13 +1,13 @@
 "use client";
 
-export type Platform = "All" | "X (Twitter)" | "Instagram" | "Telegram";
+export type Platform = "All" | "AWS Builder Center";
 
 interface FilterBarProps {
   activeFilter: Platform;
   onFilterChange: (platform: Platform) => void;
 }
 
-const PLATFORMS: Platform[] = ["All", "X (Twitter)", "Instagram", "Telegram"];
+const PLATFORMS: Platform[] = ["All", "AWS Builder Center"];
 
 export default function FilterBar({ activeFilter, onFilterChange }: FilterBarProps) {
   return (
