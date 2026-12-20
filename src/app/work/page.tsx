@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import BackLink from "../components/BackLink";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -75,10 +76,10 @@ export default function WorkPage() {
       <div className="fixed inset-0 z-[-1] pointer-events-none bg-gradient-to-br from-[#050505] via-[#0a0a0f] to-[#050505]" />
 
       <section className="w-full max-w-[1600px] mx-auto px-[clamp(1.5rem,5vw,4rem)] pt-[clamp(8rem,20vh,12rem)] pb-12">
-        <Link href="/" className="inline-flex items-center gap-2 text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors mb-12 text-sm font-mono uppercase tracking-widest group">
+        <BackLink href="/" className="inline-flex items-center gap-2 text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors mb-12 text-sm font-mono uppercase tracking-widest group">
           <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
           Back to Home
-        </Link>
+        </BackLink>
 
         <h1 className="work-hero-text text-[clamp(3rem,10vw,8rem)] font-display font-bold leading-[0.9] tracking-tight text-[var(--text-primary)] mb-6">
           Selected<br />Work.

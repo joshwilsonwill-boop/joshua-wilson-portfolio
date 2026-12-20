@@ -1,8 +1,8 @@
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Article } from "../lib/articles";
 import ListenButton from "./ListenButton";
+import BackLink from "./BackLink";
 
 export default function ArticlePreview({
   article,
@@ -17,12 +17,12 @@ export default function ArticlePreview({
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] w-full overflow-x-hidden pt-32 pb-24">
       <div className="w-full max-w-[900px] mx-auto px-[clamp(1.5rem,5vw,4rem)] flex flex-col gap-12">
         <div className="flex items-center gap-4 text-[0.875rem] font-mono tracking-widest uppercase text-[var(--text-tertiary)]">
-          <Link
+          <BackLink
             href={backHref}
             className="hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft size={16} /> {backLabel}
-          </Link>
+          </BackLink>
           <span>/</span>
           <span className="text-[var(--text-secondary)]">{article.source}</span>
         </div>
@@ -74,12 +74,12 @@ export default function ArticlePreview({
               className="transition-transform group-hover:translate-x-1"
             />
           </a>
-          <Link
+          <BackLink
             href={backHref}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             Back to {backLabel}
-          </Link>
+          </BackLink>
         </section>
       </div>
     </main>

@@ -16,6 +16,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   const isPopState = useRef(false);
   const prevPathname = useRef(pathname);
   const pathnameRef = useRef(pathname);
+  const suppressSave = useRef(false);
 
   // Root cause of lost scroll: positions were never saved, and Lenis plus
   // GSAP entrance animations clamp the browser's native restoration while
@@ -26,8 +27,13 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
     const onPopState = () => {
       isPopState.current = true;
+      suppressSave.current = true;
     };
     const save = () => {
+      // Navigation-induced scrolls (Next scroll-to-top on forward nav,
+      // our own restore) must never overwrite the saved position. That
+      // overwrite was the bug: back landed at the header.
+      if (suppressSave.current) return;
       try {
         sessionStorage.setItem(
           `scroll:${pathnameRef.current}`,
@@ -35,13 +41,35 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         );
       } catch {}
     };
+    // Capture the position at click time, before Next touches scroll.
+    const onClickCapture = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement).closest?.("a");
+      if (!anchor) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.hash) return;
+      try {
+        sessionStorage.setItem(
+          `scroll:${window.location.pathname}`,
+          String(window.scrollY)
+        );
+        sessionStorage.setItem("nav:internal", "1");
+      } catch {}
+      suppressSave.current = true;
+      // Safety: if navigation never happens, resume saving.
+      window.setTimeout(() => {
+        suppressSave.current = false;
+      }, 2500);
+    };
     window.addEventListener("popstate", onPopState);
     window.addEventListener("scroll", save, { passive: true });
     window.addEventListener("pagehide", save);
+    document.addEventListener("click", onClickCapture, true);
     return () => {
       window.removeEventListener("popstate", onPopState);
       window.removeEventListener("scroll", save);
       window.removeEventListener("pagehide", save);
+      document.removeEventListener("click", onClickCapture, true);
     };
   }, []);
 
@@ -65,9 +93,20 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     const wasPop = isPopState.current;
     isPopState.current = false;
 
+    suppressSave.current = true;
     let frame = 0;
     let raf = 0;
+    let settled = 0;
+    let cancelled = false;
+    const cancelOnUserScroll = () => {
+      cancelled = true;
+    };
+    window.addEventListener("wheel", cancelOnUserScroll, { passive: true });
+    window.addEventListener("touchstart", cancelOnUserScroll, {
+      passive: true,
+    });
     const apply = () => {
+      if (cancelled) return;
       if (target) {
         if (lenisRef.current) {
           lenisRef.current.scrollTo(target, {
@@ -87,17 +126,25 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         window.scrollTo(0, y);
       }
       // Layout (images, GSAP) can grow after first paint and clamp the
-      // restore, so re-apply for a few frames on back/forward only.
-      if (wasPop && y > 0 && frame < 12) {
+      // restore, so re-apply until the position sticks, up to ~1.5s.
+      if (wasPop && y > 0 && frame < 90) {
         frame += 1;
-        raf = window.requestAnimationFrame(apply);
+        settled = Math.abs(window.scrollY - y) < 4 ? settled + 1 : 0;
+        if (settled < 3) raf = window.requestAnimationFrame(apply);
       }
     };
     raf = window.requestAnimationFrame(apply);
     const refresh = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    const unsuppress = window.setTimeout(() => {
+      suppressSave.current = false;
+    }, 1600);
     return () => {
+      cancelled = true;
       window.cancelAnimationFrame(raf);
       window.cancelAnimationFrame(refresh);
+      window.clearTimeout(unsuppress);
+      window.removeEventListener("wheel", cancelOnUserScroll);
+      window.removeEventListener("touchstart", cancelOnUserScroll);
     };
   }, [pathname]);
 

@@ -6,6 +6,7 @@ import Stack from "./sections/Stack";
 import Services from "./sections/Services";
 import Work from "./sections/Work";
 import Thoughts from "./sections/Thoughts";
+import Instagram from "./sections/Instagram";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import Lab from "./sections/Lab";
@@ -26,6 +27,7 @@ export default function Home() {
         <Lab />
         <Work />
         <Thoughts />
+        <Instagram />
         <FieldNotes />
         <Contact />
       </div>

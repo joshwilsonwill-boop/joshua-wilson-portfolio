@@ -1,6 +1,6 @@
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import BackLink from "../../components/BackLink";
 
 export default function PrometheusCaseStudy() {
   return (
@@ -9,9 +9,9 @@ export default function PrometheusCaseStudy() {
         
         {/* Navigation & Breadcrumbs */}
         <div className="flex items-center gap-4 text-[0.875rem] font-mono tracking-widest uppercase text-[var(--text-tertiary)]">
-          <Link href="/work" className="hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-2">
+          <BackLink href="/work" className="hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-2">
             <ArrowLeft size={16} /> Work
-          </Link>
+          </BackLink>
           <span>/</span>
           <span className="text-[var(--text-secondary)]">Prometheus Studio</span>
         </div>
@@ -203,13 +203,13 @@ export default function PrometheusCaseStudy() {
             View Live Site 
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
-          <Link 
+          <BackLink 
             href="/work" 
             className="group flex items-center gap-2 px-6 py-3 rounded-full font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             Back to All Work
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-          </Link>
+          </BackLink>
         </section>
         
       </div>

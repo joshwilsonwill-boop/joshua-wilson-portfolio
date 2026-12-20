@@ -1,13 +1,14 @@
 "use client";
 
-export type Platform = "All" | "AWS Builder Center";
+// Future chips (X, Medium) slot in here plus a data mapping on /thoughts.
+export type Platform = "All" | "AWS Builder Center" | "Instagram";
 
 interface FilterBarProps {
   activeFilter: Platform;
   onFilterChange: (platform: Platform) => void;
 }
 
-const PLATFORMS: Platform[] = ["All", "AWS Builder Center"];
+const PLATFORMS: Platform[] = ["All", "AWS Builder Center", "Instagram"];
 
 export default function FilterBar({ activeFilter, onFilterChange }: FilterBarProps) {
   return (
