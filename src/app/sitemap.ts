@@ -3,6 +3,7 @@ import { MetadataRoute } from "next";
 import { FIELD_NOTES, THOUGHTS } from "./lib/articles";
 import { INSTAGRAM_POSTS } from "./lib/instagram";
 import { X_POSTS } from "./lib/x";
+import { MEDIUM_ARTICLES } from "./lib/medium";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://joshbuilds.me";
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...FIELD_NOTES.map((article) => `/field-notes/${article.slug}`),
     ...INSTAGRAM_POSTS.map((post) => `/instagram/${post.slug}`),
     ...X_POSTS.map((post) => `/x/${post.account}/${post.statusId}`),
+    ...MEDIUM_ARTICLES.map((article) => `/medium/${article.slug}`),
     "/lab",
   ];
 

@@ -5,6 +5,7 @@ export type Article = {
   excerpt: string;
   tldr: string;
   points: string[];
+  verdict?: string;
   url: string;
   source: string;
   image: string;

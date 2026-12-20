@@ -34,6 +34,11 @@ export default function ArticlePreview({
           <h1 className="font-display font-bold text-[clamp(2rem,5vw,3.5rem)] leading-[1.05] tracking-tight">
             {article.title}
           </h1>
+          {article.verdict && (
+            <p className="self-start text-[0.75rem] font-mono uppercase tracking-widest bg-white text-black px-3 py-1.5 rounded-full">
+              Verdict: {article.verdict}
+            </p>
+          )}
           <div className="group w-full aspect-video relative rounded-[1rem] overflow-hidden border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.02)]">
             <Image
               src={article.image}

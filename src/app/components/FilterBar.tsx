@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 
-// Future chip (Medium) slots in here plus a data mapping on /thoughts.
-export type Platform = "All" | "AWS Builder Center" | "Instagram" | "X";
+export type Platform = "All" | "AWS Builder Center" | "Instagram" | "X" | "Medium";
 export type XAccountFilter = "joshwilson_will" | "gadflyrebel";
 
 interface FilterBarProps {
@@ -14,7 +13,7 @@ interface FilterBarProps {
   onXAccountChange?: (account: XAccountFilter) => void;
 }
 
-const PLATFORMS: Platform[] = ["All", "AWS Builder Center", "Instagram", "X"];
+const PLATFORMS: Platform[] = ["All", "AWS Builder Center", "Instagram", "X", "Medium"];
 
 const X_PROFILES: {
   account: XAccountFilter;

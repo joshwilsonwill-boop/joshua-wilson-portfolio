@@ -17,6 +17,7 @@ import { THOUGHTS } from "../lib/articles";
 import { INSTAGRAM_POSTS } from "../lib/instagram";
 import { fmtViews } from "../components/InstagramGrid";
 import { X_POSTS } from "../lib/x";
+import { MEDIUM_ARTICLES } from "../lib/medium";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,6 +33,7 @@ interface Post {
   pinned?: boolean;
   views?: number;
   reel?: boolean;
+  verdict?: string;
 }
 
 const POSTS: Post[] = THOUGHTS.map((article) => ({
@@ -67,10 +69,22 @@ const X_FEED: Post[] = X_POSTS.map((post) => ({
   pinned: post.pinned,
 }));
 
+const MEDIUM_POSTS: Post[] = MEDIUM_ARTICLES.map((article) => ({
+  id: article.slug,
+  platform: "Medium",
+  date: article.date,
+  content: `${article.title}. ${article.excerpt}`,
+  url: `/medium/${article.slug}`,
+  image: article.image,
+  username: "@joshwilsonwill",
+  verdict: article.verdict,
+}));
+
 const PLATFORM_ICONS = {
   "AWS Builder Center": <ExternalLink size={16} />,
   Instagram: <InstagramIcon size={16} />,
   X: <span className="font-bold text-[0.8rem]">𝕏</span>,
+  Medium: <span className="font-display font-bold text-[0.85rem]">M</span>,
 };
 
 function ThoughtsInner() {
@@ -84,7 +98,9 @@ function ThoughtsInner() {
         ? "AWS Builder Center"
         : platformParam === "x"
           ? "X"
-          : "All"
+          : platformParam === "medium"
+            ? "Medium"
+            : "All"
   );
   const [xAccount, setXAccount] = useState<XAccountFilter>("joshwilson_will");
 
@@ -95,6 +111,8 @@ function ThoughtsInner() {
         ? POSTS
         : filter === "X"
           ? X_FEED.filter((post) => post.username === `@${xAccount}`)
+          : filter === "Medium"
+            ? MEDIUM_POSTS
           : [
               ...IG_POSTS.filter((post) => post.top),
               ...[
@@ -103,6 +121,7 @@ function ThoughtsInner() {
                 // All stays readable: latest 3 X posts per account only.
                 ...X_FEED.filter((post) => post.username === "@joshwilson_will" && !post.pinned).slice(0, 3),
                 ...X_FEED.filter((post) => post.username === "@gadflyrebel" && !post.pinned).slice(0, 3),
+                ...MEDIUM_POSTS.slice(0, 3),
               ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
             ];
 
@@ -157,7 +176,7 @@ function ThoughtsInner() {
         
         <div className="thoughts-hero-text max-w-[600px] mb-16">
           <ScrollRevealText className="text-[clamp(1rem,1.5vw,1.25rem)] text-[var(--text-secondary)] leading-[1.6]">
-            Articles, Instagram and X posts, previewed here first, full piece on the platform.
+            Articles, Instagram, X and Medium posts, previewed here first, full piece on the platform.
           </ScrollRevealText>
         </div>
         
@@ -188,6 +207,11 @@ function ThoughtsInner() {
                   {post.top && (
                     <span className="text-[0.65rem] font-mono uppercase tracking-widest bg-white text-black px-2 py-1 rounded-full">
                       Top post{post.views ? ` · ${fmtViews(post.views)} views` : ""}
+                    </span>
+                  )}
+                  {post.verdict && (
+                    <span className="text-[0.65rem] font-mono uppercase tracking-widest border border-[rgba(255,255,255,0.25)] text-[var(--text-secondary)] px-2 py-1 rounded-full">
+                      {post.verdict}
                     </span>
                   )}
                   {post.reel && <Play size={14} fill="currentColor" />}
