@@ -9,13 +9,14 @@ import { useGSAP } from "@gsap/react";
 import Navigation from "../components/Navigation";
 import ScrollRevealText from "../components/ScrollRevealText";
 import Footer from "../sections/Footer";
-import FilterBar, { Platform } from "../components/FilterBar";
+import FilterBar, { Platform, XAccountFilter } from "../components/FilterBar";
 import { ArrowLeft, ExternalLink, Camera as InstagramIcon, Play } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { THOUGHTS } from "../lib/articles";
 import { INSTAGRAM_POSTS } from "../lib/instagram";
 import { fmtViews } from "../components/InstagramGrid";
+import { X_POSTS } from "../lib/x";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +29,7 @@ interface Post {
   image?: string;
   username: string;
   top?: boolean;
+  pinned?: boolean;
   views?: number;
   reel?: boolean;
 }
@@ -55,9 +57,20 @@ const IG_POSTS: Post[] = INSTAGRAM_POSTS.map((post) => ({
   reel: post.type === "reel",
 }));
 
+const X_FEED: Post[] = X_POSTS.map((post) => ({
+  id: `${post.account}-${post.statusId}`,
+  platform: "X",
+  date: post.date,
+  content: post.text,
+  url: `/x/${post.account}/${post.statusId}`,
+  username: `@${post.account}`,
+  pinned: post.pinned,
+}));
+
 const PLATFORM_ICONS = {
   "AWS Builder Center": <ExternalLink size={16} />,
   Instagram: <InstagramIcon size={16} />,
+  X: <span className="font-bold text-[0.8rem]">𝕏</span>,
 };
 
 function ThoughtsInner() {
@@ -69,20 +82,29 @@ function ThoughtsInner() {
       ? "Instagram"
       : platformParam === "aws"
         ? "AWS Builder Center"
-        : "All"
+        : platformParam === "x"
+          ? "X"
+          : "All"
   );
+  const [xAccount, setXAccount] = useState<XAccountFilter>("joshwilson_will");
 
   const filteredPosts =
     filter === "Instagram"
       ? IG_POSTS
       : filter === "AWS Builder Center"
         ? POSTS
-        : [
-            ...IG_POSTS.filter((post) => post.top),
-            ...[...POSTS, ...IG_POSTS.filter((post) => !post.top)].sort(
-              (a, b) => Date.parse(b.date) - Date.parse(a.date)
-            ),
-          ];
+        : filter === "X"
+          ? X_FEED.filter((post) => post.username === `@${xAccount}`)
+          : [
+              ...IG_POSTS.filter((post) => post.top),
+              ...[
+                ...POSTS,
+                ...IG_POSTS.filter((post) => !post.top),
+                // All stays readable: latest 3 X posts per account only.
+                ...X_FEED.filter((post) => post.username === "@joshwilson_will" && !post.pinned).slice(0, 3),
+                ...X_FEED.filter((post) => post.username === "@gadflyrebel" && !post.pinned).slice(0, 3),
+              ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
+            ];
 
   useGSAP(() => {
     if (!containerRef.current) return;
@@ -115,7 +137,7 @@ function ThoughtsInner() {
         { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "power2.out" }
       );
     }
-  }, { scope: containerRef, dependencies: [filter] });
+  }, { scope: containerRef, dependencies: [filter, xAccount] });
 
   return (
     <main ref={containerRef} className="relative w-full flex flex-col min-h-screen bg-[var(--bg-primary)] overflow-x-hidden">
@@ -135,12 +157,12 @@ function ThoughtsInner() {
         
         <div className="thoughts-hero-text max-w-[600px] mb-16">
           <ScrollRevealText className="text-[clamp(1rem,1.5vw,1.25rem)] text-[var(--text-secondary)] leading-[1.6]">
-            Articles and Instagram posts, previewed here first, full piece on the platform.
+            Articles, Instagram and X posts, previewed here first, full piece on the platform.
           </ScrollRevealText>
         </div>
         
         <div className="filter-bar">
-          <FilterBar activeFilter={filter} onFilterChange={setFilter} />
+          <FilterBar activeFilter={filter} onFilterChange={setFilter} xAccount={xAccount} onXAccountChange={setXAccount} />
         </div>
       </section>
 
@@ -158,6 +180,11 @@ function ThoughtsInner() {
                   <span className="text-[var(--text-tertiary)] text-xs font-mono">{post.date}</span>
                 </div>
                 <div className="flex items-center gap-2 text-[var(--text-tertiary)]">
+                  {post.pinned && (
+                    <span className="text-[0.65rem] font-mono uppercase tracking-widest bg-white text-black px-2 py-1 rounded-full">
+                      Pinned
+                    </span>
+                  )}
                   {post.top && (
                     <span className="text-[0.65rem] font-mono uppercase tracking-widest bg-white text-black px-2 py-1 rounded-full">
                       Top post{post.views ? ` · ${fmtViews(post.views)} views` : ""}
